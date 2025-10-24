@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dt. Ruby Singh — Radiant Wellness</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-1: #ffe6f1;
+      --bg-2: #fff7fb;
+      --accent: #b73e6d;
+      --accent-2: #8f4a6b;
+      --muted: #9b5775;
+      --glass: rgba(255,255,255,0.72);
+      --glass-2: rgba(255,255,255,0.9);
+      --shadow: rgba(106,48,81,0.12);
+      --btn-glow: 0 10px 30px rgba(183,62,109,0.18);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:'Poppins',sans-serif;
+      color:var(--accent-2);
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,218,235,0.35), transparent),
+                  linear-gradient(135deg,var(--bg-1),var(--bg-2));
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding-bottom:60px;
+    }
+
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    /* Header */
+    .header{
+      position:sticky;
+      top:10px;
+      z-index:60;
+      padding:8px 0;
+      display:flex;
+      justify-content:center;
+      pointer-events:auto;
+    }
+    .nav{
+      width:100%;
+      max-width:1100px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:10px 18px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0.35));
+      border-radius:999px;
+      border:1px solid rgba(183,62,109,0.08);
+      box-shadow:0 8px 24px var(--shadow);
+      backdrop-filter: blur(6px);
+      align-items:center;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      color:var(--accent);
+    }
+    .brand-dot{
+      width:46px;height:46px;border-radius:50%;
+      background:linear-gradient(135deg,#ffd6e8,#fff0f6);
+      box-shadow:var(--btn-glow);
+      border:2px solid rgba(183,62,109,0.08);
+      display:inline-block;
+    }
+    .brand-text{font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem}
+
+    .nav-links{display:flex;gap:12px;align-items:center}
+    .nav-links a{
+      text-decoration:none;color:var(--accent-2);font-weight:600;padding:10px 14px;border-radius:12px;
+      transition:all .22s ease;
+    }
+    .nav-links a:hover{
+      background:rgba(255,255,255,0.6);
+      transform:translateY(-2px);
+      box-shadow:0 8px 24px rgba(0,0,0,0.05);
+    }
+
+    .nav-ig{
+      color:var(--accent);
+      font-weight:800;
+      text-decoration:none;
+      padding:8px 12px;
+      border-left:1px solid rgba(183,62,109,0.06);
+      margin-left:8px;
+    }
+
+    .hamburger{display:none;background:transparent;border:0;font-size:1.2rem;padding:8px 10px}
+
+    /* Hero */
+    .hero{
+      margin-top:22px;
+      display:flex;
+      gap:28px;
+      align-items:center;
+      padding:28px;
+      border-radius:22px;
+      background:var(--glass);
+      border:1px solid rgba(183,62,109,0.06);
+      box-shadow:0 24px 60px var(--shadow);
+      backdrop-filter: blur(8px);
+      overflow:hidden;
+      position:relative;
+    }
+
+    /* subtle decorative circles */
+    .hero:before{
+      content:'';
+      position:absolute;
+      right:-60px;top:-80px;
+      width:260px;height:260px;border-radius:50%;
+      background:linear-gradient(180deg,rgba(255,255,255,0.8),rgba(255,230,240,0.3));
+      transform:rotate(12deg);
+      filter:blur(20px);
+      opacity:0.6;
+    }
+
+    .hero-left{flex:0 0 260px;display:flex;align-items:center;justify-content:center}
+    .avatar{
+      width:200px;height:200px;border-radius:50%;position:relative;overflow:hidden;cursor:pointer;
+      box-shadow:0 18px 40px rgba(183,62,109,0.12), inset 0 -6px 18px rgba(255,255,255,0.6);
+      border:6px solid rgba(255,255,255,0.6);
+      background:linear-gradient(180deg,#fff,#fff4f9);
+    }
+    .avatar input{display:none}
+    .avatar-img{width:100%;height:100%;object-fit:cover;display:none}
+    .avatar-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:28px;font-weight:700}
+    .avatar-ring{position:absolute;inset:-6px;border-radius:50%;box-shadow:0 20px 50px rgba(183,62,109,0.08);pointer-events:none}
+
+    .hero-right{flex:1;min-width:0}
+    .title{font-family:'Playfair Display',serif;font-size:2.2rem;margin:0;color:var(--accent)}
+    .subtitle{margin:8px 0 18px;color:var(--muted);font-weight:600}
+
+    .intro-card{padding:16px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,250,252,0.72));border:1px solid rgba(183,62,109,0.06)}
+    .intro-card p{margin:8px 0;color:var(--accent-2);line-height:1.5}
+
+    /* Big CTA Buttons */
+    .cta-row{display:flex;gap:14px;margin-top:18px;flex-wrap:wrap}
+    .big-btn{
+      padding:16px 28px;border-radius:14px;font-weight:800;font-size:1.02rem;text-decoration:none;
+      display:inline-flex;align-items:center;gap:12px;cursor:pointer;border:0;outline:none;
+      transition:transform .18s ease, box-shadow .18s ease;
+      box-shadow:var(--btn-glow);
+    }
+    .big-btn.primary{
+      background:linear-gradient(135deg,var(--accent),#d94b7f);color:#fff;
+    }
+    .big-btn.ghost{
+      background:transparent;color:var(--accent-2);border:2px solid rgba(183,62,109,0.06);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+    }
+    .big-btn.buy{
+      background:linear-gradient(135deg,#ffd6e8,#ffb6d6); color:var(--accent-2);
+      border:1px solid rgba(183,62,109,0.06);
+    }
+    .big-btn:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(183,62,109,0.22)}
+    .big-btn:active{transform:translateY(-2px)}
+
+    /* chips */
+    .chips{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+    .chip{background:rgba(255,255,255,0.9);padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--accent-2);font-weight:700}
+
+    /* feature row */
+    .feature-row{display:flex;gap:14px;margin-top:22px}
+    .feature{flex:1;padding:12px;border-radius:12px;background:rgba(255,255,255,0.85);border:1px solid rgba(183,62,109,0.04);text-align:center}
+    .feature h3{margin:4px 0;color:var(--accent)}
+    .feature p{margin:0;color:var(--muted)}
+
+    /* Sections */
+    section{margin-top:28px;opacity:0;transform:translateY(14px);transition:all .7s cubic-bezier(.2,.9,.3,1);border-radius:14px}
+    section.visible{opacity:1;transform:none}
+
+    /* Forms & Cards */
+    .card{background:var(--glass-2);border-radius:16px;padding:22px;border:1px solid rgba(183,62,109,0.06);box-shadow:0 20px 50px var(--shadow);backdrop-filter: blur(6px);max-width:900px;margin:18px auto}
+    .card .card-title{font-family:'Playfair Display',serif;color:var(--accent);margin:0 0 10px;font-size:1.6rem}
+    .info{background:rgba(255,230,240,0.7);padding:12px;border-radius:12px;margin-bottom:16px;color:var(--accent-2);font-weight:700}
+
+    form{display:block}
+    label{display:block;margin-bottom:8px;font-weight:700;color:var(--accent-2)}
+    input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select, textarea{
+      width:100%;padding:12px 14px;border-radius:12px;border:2px solid rgba(183,62,109,0.06);background:rgba(255,255,255,0.95);margin-bottom:16px;font-size:1rem;color:var(--accent-2)
+    }
+
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .btn-row{text-align:center;margin-top:8px}
+    .pay-btn{
+      background:linear-gradient(135deg,var(--accent),#d94b7f);color:#fff;padding:14px 28px;border-radius:14px;border:0;font-weight:800;font-size:1.05rem;
+      box-shadow:var(--btn-glow);cursor:pointer;transition:transform .14s ease, box-shadow .14s ease;
+    }
+    .pay-btn:hover{transform:translateY(-6px);box-shadow:0 26px 80px rgba(183,62,109,0.28)}
+
+    .total{font-weight:900;margin-top:6px;color:var(--accent)}
+
+    /* Product layout */
+    .product-hero{display:flex;gap:18px;align-items:center}
+    .product-photo{width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,#ffd6e8,#fff0f6);display:flex;align-items:center;justify-content:center;border:6px solid rgba(255,255,255,0.7);box-shadow:0 18px 40px rgba(183,62,109,0.08)}
+
+    .muted{color:var(--muted)}
+
+    /* Footer */
+    footer{max-width:1100px;margin:28px auto 80px;padding:12px;text-align:center;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{flex-direction:column;align-items:center;text-align:center}
+      .hero-left{order:1}
+      .hero-right{order:2}
+      .feature-row{flex-direction:column}
+      .nav-links{display:none}
+      .hamburger{display:block}
+      .two-col{grid-template-columns:1fr}
+      .product-hero{flex-direction:column}
+      .brand-text{display:none}
+    }
+
+    @media (max-width:420px){
+      .avatar{width:160px;height:160px}
+      .big-btn{padding:14px 18px;font-size:0.98rem}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <nav class="nav container" role="navigation" aria-label="Main">
+      <a class="brand" href="#home" title="Home">
+        <span class="brand-dot" aria-hidden></span>
+        <span class="brand-text">Radiant</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a class="nav-a" href="#home">Home</a>
+        <a class="nav-a" href="#yoga">Yoga Classes</a>
+        <a class="nav-a" href="#churan">Magical Diet Churan</a>
+        <a class="nav-ig" href="https://instagram.com/radiant_forver" target="_blank" rel="noopener">@radiant_forver</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO / HOME -->
+    <section id="home" class="hero visible">
+      <div class="hero-left">
+        <label class="avatar" title="Click to upload photo">
+          <input id="profileImg" type="file" accept="image/*" onchange="previewAvatar(event)">
+          <img id="avatarImg" class="avatar-img" alt="Profile preview">
+          <div class="avatar-fallback" aria-hidden>
+            <!-- fallback initial or icon -->
+            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" aria-hidden>
+              <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zM3 20c0-3.866 3.134-7 7-7h4c3.866 0 7 3.134 7 7v1H3v-1z" fill="#b73e6d"/>
+            </svg>
+          </div>
+          <div class="avatar-ring" aria-hidden></div>
+        </label>
+      </div>
+
+      <div class="hero-right">
+        <h1 class="title">Dt. Ruby Singh</h1>
+        <div class="subtitle">Holistic &amp; Sports Nutritionist • Yoga Instructor • Author</div>
+
+        <div class="intro-card">
+          <p><strong>I’m Dt. Ruby Singh</strong>, a certified Holistic and Sports Nutritionist, and Yoga Instructor with over 18 years of experience in helping people achieve balanced, healthy, and joyful lives. I specialize in creating simple, sustainable wellness plans that fit naturally into daily routines.</p>
+          <p>I’m the author of <em>Graceful Transitions – Yoga for Menopause and Perimenopause</em>, a practical guide to support women during hormonal transitions.</p>
+
+          <div class="cta-row" style="margin-top:12px;">
+            <a class="big-btn primary" href="#yoga">🌸 Join Yoga Classes</a>
+            <a class="big-btn buy" href="#churan">🫖 Buy Magical Diet Churan</a>
+            <a class="big-btn ghost" href="https://instagram.com/radiant_forver" target="_blank">💌 Follow @radiant_forver</a>
+          </div>
+        </div>
+
+        <div class="chips" aria-hidden>
+          <a class="chip" href="#yoga">Yoga Classes</a>
+          <a class="chip" href="#churan">Magical Diet Churan</a>
+          <a class="chip" href="https://www.amazon.in/Graceful-Transitions-Yoga-Menopause-Perimenopause-ebook/dp/B0F99Z7YR2" target="_blank">Buy the Book</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="feature-row" aria-hidden>
+      <div class="feature"><h3>Holistic Plans</h3><p>Personalised nutrition + yoga for sustainable change.</p></div>
+      <div class="feature"><h3>Evidence-based</h3><p>Practical plans rooted in real-world results and safety.</p></div>
+      <div class="feature"><h3>Warm Coaching</h3><p>Compassionate guidance with easy-to-follow steps.</p></div>
+    </section>
+
+    <!-- YOGA SECTION -->
+    <section id="yoga" class="card" aria-labelledby="yogaHeading">
+      <h2 id="yogaHeading" class="card-title">Yoga Registration</h2>
+
+      <div class="info">
+        <p><strong>Class Days:</strong> Monday, Wednesday, Friday (3x week)</p>
+        <p><strong>Time Slots:</strong> 4:15 PM - 5:00 PM or 5:15 PM - 6:00 PM</p>
+        <p><strong>Price:</strong> ₹1000 / month</p>
+      </div>
+
+      <!-- Yoga form (kept fields & logic like you provided) -->
+      <form id="yogaForm" class="card-form" onsubmit="handleYoga(event)">
+        <div class="two-col">
+          <div>
+            <label for="y_name">Full Name *</label>
+            <input id="y_name" name="name" type="text" placeholder="Your full name" required autocomplete="name">
+          </div>
+
+          <div>
+            <label for="y_email">Email *</label>
+            <input id="y_email" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
+          </div>
+
+          <div>
+            <label for="y_phone">Phone Number *</label>
+            <input id="y_phone" name="phone" type="tel" placeholder="+91 98765 43210" pattern="[0-9+ ]{10,15}" required autocomplete="tel">
+          </div>
+
+          <div>
+            <label for="y_slot">Choose Your Slot *</label>
+            <select id="y_slot" name="slot" required>
+              <option value="" disabled selected>Select a slot</option>
+              <option value="4:15-5:00">4:15 PM - 5:00 PM</option>
+              <option value="5:15-6:00">5:15 PM - 6:00 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="pay-btn" type="submit">Register &amp; Pay</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- CHURAN SECTION -->
+    <section id="churan" class="card" aria-labelledby="churanHeading">
+      <h2 id="churanHeading" class="card-title">Magical Diet Churan — Order</h2>
+
+      <div class="product-hero" style="margin-bottom:12px;">
+        <div class="product-photo" aria-hidden>
+          <!-- decorative circle; you can replace with an image later -->
+          <svg width="96" height="96" viewBox="0 0 200 200" class="product-svg" aria-hidden>
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0" stop-color="#ffd6e8"/>
+                <stop offset="1" stop-color="#fff0f6"/>
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="90" fill="url(#g1)"/>
+          </svg>
+        </div>
+
+        <div>
+          <div style="font-weight:800;color:var(--accent);font-size:1.2rem">Magical Weightloss Powder</div>
+          <div class="muted" style="margin-top:6px">Diet Churan — 250 gm packet</div>
+          <div class="price" style="margin-top:8px;font-weight:900;color:var(--accent)">₹450 <span class="muted" style="font-weight:600;color:var(--muted)">(includes delivery)</span></div>
+          <div class="muted" style="margin-top:8px;max-width:520px">A traditional, carefully curated herbal blend designed to support weight management alongside a balanced diet and activity. Consult your healthcare provider if pregnant or nursing.</div>
+        </div>
+      </div>
+
+      <form id="churanForm" class="card-form" onsubmit="handleChuran(event)">
+        <div class="two-col">
+          <div>
+            <label for="c_name">Full Name *</label>
+            <input id="c_name" name="name" type="text" placeholder="Your full name" required autocomplete="name">
+          </div>
+
+          <div>
+            <label for="c_phone">Phone Number *</label>
+            <input id="c_phone" name="phone" type="tel" placeholder="+91 98765 43210" pattern="[0-9+ ]{10,15}" required autocomplete="tel">
+          </div>
+
+          <div>
+            <label for="c_email">Email</label>
+            <input id="c_email" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+          </div>
+
+          <div>
+            <label for="c_address">Delivery Address *</label>
+            <input id="c_address" name="address" type="text" placeholder="House / Street / City / PIN" required>
+          </div>
+
+          <div>
+            <label for="c_qty">Quantity (250g packets)</label>
+            <input id="c_qty" name="qty" type="number" min="1" value="1" oninput="updateChuranTotal()">
+          </div>
+
+          <div>
+            <label>&nbsp;</label>
+            <div style="padding:10px 14px;border-radius:12px;background:rgba(255,255,255,0.95);border:1px solid rgba(183,62,109,0.04)">
+              <div style="font-weight:700;color:var(--muted)">Total</div>
+              <div class="total" id="churanTotal">₹450</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="pay-btn" type="submit">Buy &amp; Pay</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="muted">© <span id="yr"></span> Dt. Ruby Singh · Radiant Wellness</div>
+  </footer>
+
+  <script>
+    // config
+    const UPI_ID = 'rubysingh771977@okaxis';
+    const YOGA_PRICE = 1000; // ₹ / month
+    const CHURAN_UNIT = 450; // ₹ per 250g
+
+    // DOM helpers
+    const qs = (s) => document.querySelector(s);
+    const qsa = (s) => document.querySelectorAll(s);
+
+    // Avatar preview
+    function previewAvatar(e){
+      const f = e.target.files && e.target.files[0];
+      const img = document.getElementById('avatarImg');
+      const fallback = document.querySelector('.avatar-fallback');
+      if(!f) return;
+      const reader = new FileReader();
+      reader.onload = function(ev){
+        img.src = ev.target.result;
+        img.style.display = 'block';
+        fallback.style.display = 'none';
+      };
+      reader.readAsDataURL(f);
+    }
+
+    // Update churan total
+    function updateChuranTotal(){
+      const qty = parseInt(document.getElementById('c_qty').value) || 1;
+      const total = qty * CHURAN_UNIT;
+      document.getElementById('churanTotal').textContent = `₹${total}`;
+    }
+
+    // Yoga form handler
+    function handleYoga(e){
+      e.preventDefault();
+      const name = document.getElementById('y_name').value.trim();
+      const email = document.getElementById('y_email').value.trim();
+      const phone = document.getElementById('y_phone').value.trim();
+      const slot = document.getElementById('y_slot').value;
+
+      if(!name || !email || !phone || !slot){
+        alert('Please fill in all required fields.');
+        return;
+      }
+
+      const ok = confirm(`Hello ${name},\n\nYou have selected the slot: ${slot}\nDays: Monday, Wednesday, Friday\nPrice: ₹${YOGA_PRICE}/month\n\nClick OK to proceed to payment via GPay.`);
+      if(!ok) return;
+
+      // build UPI link
+      const upi = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent('Ruby Singh')}&tn=${encodeURIComponent('Yoga Class Registration')}&am=${encodeURIComponent(YOGA_PRICE)}&cu=INR`;
+      window.open(upi, '_blank');
+    }
+
+    // Churan form handler
+    function handleChuran(e){
+      e.preventDefault();
+      const name = document.getElementById('c_name').value.trim();
+      const phone = document.getElementById('c_phone').value.trim();
+      const address = document.getElementById('c_address').value.trim();
+      const qty = Math.max(1, parseInt(document.getElementById('c_qty').value) || 1);
+
+      if(!name || !phone || !address){
+        alert('Please fill in name, phone and delivery address.');
+        return;
+      }
+
+      const total = qty * CHURAN_UNIT;
+      const ok = confirm(`Hello ${name},\n\nYou are ordering ${qty} packet(s) of Magical Diet Churan.\nTotal amount: ₹${total}\n\nClick OK to proceed to payment via GPay.`);
+      if(!ok) return;
+
+      const upi = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent('Ruby Singh')}&tn=${encodeURIComponent('Diet Churan Order')}&am=${encodeURIComponent(total)}&cu=INR`;
+      window.open(upi, '_blank');
+    }
+
+    // Mobile nav toggle
+    (function(){
+      const hamb = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+      hamb.addEventListener('click', function(){
+        if(navLinks.style.display === 'flex' || navLinks.style.display === 'block'){
+          navLinks.style.display = '';
+        } else {
+          navLinks.style.display = 'flex';
+          navLinks.style.flexDirection = 'column';
+          navLinks.style.alignItems = 'flex-end';
+        }
+      });
+
+      // close mobile nav when clicking a link
+      qsa('#navLinks a').forEach(a => a.addEventListener('click', () => {
+        if(window.innerWidth < 900) navLinks.style.display = '';
+      }));
+    })();
+
+    // Fade-in sections on scroll
+    (function(){
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(ent => {
+          if(ent.isIntersecting) ent.target.classList.add('visible');
+        });
+      }, {threshold: 0.08});
+      qsa('main section, .feature-row').forEach(s => obs.observe(s));
+    })();
+
+    // set year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // init churan total
+    updateChuranTotal();
+  </script>
+</body>
+</html>
